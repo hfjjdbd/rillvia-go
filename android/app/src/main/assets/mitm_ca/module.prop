@@ -1,0 +1,6 @@
+id=rillviago_mitm_ca
+name=Rillvia Go MITM CA
+version=1
+versionCode=1
+author=Rillvia Go
+description=Adds Rillvia Go's MITM certificate to the system's trusted CAs.

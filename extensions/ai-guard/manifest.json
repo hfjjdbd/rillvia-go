@@ -1,0 +1,79 @@
+{
+  "id": "dev.rillvia.go.ai-guard",
+  "name": "AI Guard",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "author": "hfjjdbd",
+  "homepage": "https://github.com/hfjjdbd/rillvia-go-extensions",
+  "repository": "https://github.com/hfjjdbd/rillvia-go-extensions",
+  "icon": "shield",
+  "readme": "README.md",
+  "license": "GPL-3.0-or-later",
+  "entry": "dist/index.js",
+  "description": "将 AI 与支付验证域名优先送往指定策略组，可启用独立 DoH 解析。",
+  "permissions": [
+    "profile:read_meta",
+    "profile:patch",
+    "ui:dashboard_card"
+  ],
+  "settings": [
+    {
+      "key": "targetGroup",
+      "label": "目标策略组（留空自动选择）",
+      "type": "string",
+      "defaultValue": "",
+      "section": "分流策略",
+      "description": "填写已有策略组名称。留空时优先选择代理或海外组。",
+      "placeholder": "自动选择策略组"
+    },
+    {
+      "key": "enableOpenAI",
+      "label": "OpenAI 和 ChatGPT",
+      "type": "boolean",
+      "defaultValue": true,
+      "section": "服务范围",
+      "description": "让 ChatGPT 和 OpenAI API 使用目标策略组。"
+    },
+    {
+      "key": "enableAnthropic",
+      "label": "Anthropic 和 Claude",
+      "type": "boolean",
+      "defaultValue": true,
+      "section": "服务范围",
+      "description": "将 Claude 相关请求送往目标策略组。"
+    },
+    {
+      "key": "enableGoogleAI",
+      "label": "Google AI 和 Gemini",
+      "type": "boolean",
+      "defaultValue": true,
+      "section": "服务范围",
+      "description": "让 Gemini 等 Google AI 服务使用目标策略组。"
+    },
+    {
+      "key": "enablePayment",
+      "label": "支付与人机验证",
+      "type": "boolean",
+      "defaultValue": true,
+      "section": "服务范围",
+      "description": "包含 Stripe 和人机验证域名，便于保持出口一致。"
+    },
+    {
+      "key": "enableNoEcsDoh",
+      "label": "无 ECS 海外 DoH",
+      "type": "boolean",
+      "defaultValue": true,
+      "section": "域名与解析",
+      "description": "对选中的域名使用 Cloudflare DoH。关闭后沿用原有 DNS 策略。"
+    },
+    {
+      "key": "customDomains",
+      "label": "自定义域名",
+      "type": "string_list",
+      "defaultValue": [],
+      "section": "域名与解析",
+      "description": "每次添加一个域名，无需协议、路径或通配符。",
+      "placeholder": "例如 api.example.org"
+    }
+  ]
+}

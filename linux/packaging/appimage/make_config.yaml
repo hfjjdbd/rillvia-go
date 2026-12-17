@@ -1,0 +1,19 @@
+display_name: Rillvia Go
+
+icon: ./assets/images/icon.png
+
+supported_mime_type:
+  - x-scheme-handler/rillviago
+
+keywords:
+  - RillviaGo
+  - Clash
+  - ClashMeta
+  - Proxy
+
+generic_name: RillviaGo
+
+categories:
+  - Network
+
+startup_notify: true

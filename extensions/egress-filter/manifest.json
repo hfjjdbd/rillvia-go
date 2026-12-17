@@ -1,0 +1,185 @@
+{
+  "id": "dev.rillvia.go.egress-filter",
+  "name": "Egress Filter",
+  "version": "1.2.0",
+  "apiVersion": "1",
+  "author": "hfjjdbd",
+  "homepage": "https://github.com/hfjjdbd/rillvia-go-extensions",
+  "repository": "https://github.com/hfjjdbd/rillvia-go-extensions",
+  "icon": "filter",
+  "readme": "README.md",
+  "license": "GPL-3.0-or-later",
+  "entry": "dist/index.js",
+  "description": "烂代理净化器 · 分轮实测出口，按需查询 IP 质量与公开服务，本地复筛后手动应用。",
+  "permissions": [
+    "profile:read_meta",
+    "profile:patch",
+    "providers:read_meta",
+    "providers:select_group",
+    "core:probe_egress",
+    "storage:kv",
+    "ui:dashboard_card",
+    "core:probe_services",
+    "core:probe_ip_quality"
+  ],
+  "settings": [
+    {
+      "key": "sourceMode",
+      "label": "节点来源",
+      "type": "select",
+      "defaultValue": "auto",
+      "options": [
+        "auto",
+        "providers",
+        "inline"
+      ],
+      "section": "节点筛选",
+      "description": "自动优先外部来源。仅内联模式支持按节点名称排除。"
+    },
+    {
+      "key": "groupName",
+      "label": "策略组名称",
+      "type": "string",
+      "defaultValue": "Egress Filtered",
+      "required": true,
+      "section": "生成策略组",
+      "description": "多来源按稳定匿名标识分组，请使用未占用的名称。",
+      "placeholder": "例如 Egress Filtered"
+    },
+    {
+      "key": "groupType",
+      "label": "策略组类型",
+      "type": "select",
+      "defaultValue": "fallback",
+      "options": [
+        "fallback",
+        "url-test",
+        "select"
+      ],
+      "section": "生成策略组",
+      "description": "fallback 故障转移，url-test 延迟优选，select 手动选择。",
+      "placeholder": "选择策略组类型"
+    },
+    {
+      "key": "countries",
+      "label": "国家或地区代码",
+      "type": "string_list",
+      "defaultValue": [
+        "US"
+      ],
+      "section": "出口地区",
+      "description": "添加两位地区代码，匹配任一项即可。留空不限。",
+      "placeholder": "例如 US 或 JP"
+    },
+    {
+      "key": "regions",
+      "label": "州或省",
+      "type": "string_list",
+      "defaultValue": [],
+      "section": "出口地区",
+      "description": "按实测州省名称匹配关键词，留空不限。",
+      "placeholder": "例如 California"
+    },
+    {
+      "key": "cities",
+      "label": "城市",
+      "type": "string_list",
+      "defaultValue": [],
+      "section": "出口地区",
+      "description": "按实测城市名称匹配关键词，留空不限。",
+      "placeholder": "例如 Tokyo"
+    },
+    {
+      "key": "maxLatencyMs",
+      "label": "最大延迟（毫秒）",
+      "type": "number",
+      "defaultValue": 2500,
+      "min": 100,
+      "max": 15000,
+      "section": "节点筛选",
+      "description": "排除实测延迟超过此值的节点。",
+      "placeholder": "100 至 15000"
+    },
+    {
+      "key": "excludeKeywords",
+      "label": "排除节点关键词",
+      "type": "string_list",
+      "defaultValue": [],
+      "section": "节点筛选",
+      "description": "节点名称包含任一关键词时跳过该节点。",
+      "placeholder": "例如 试用"
+    },
+    {
+      "key": "probeRounds",
+      "label": "复测轮数（1–3）",
+      "type": "number",
+      "defaultValue": 2,
+      "section": "批量探测",
+      "min": 1,
+      "max": 3
+    },
+    {
+      "key": "requireStable",
+      "label": "仅保留稳定节点",
+      "type": "boolean",
+      "defaultValue": true,
+      "section": "节点筛选"
+    },
+    {
+      "key": "enableIpQuality",
+      "label": "查询出口 IP 质量（六个 HTTPS 来源）",
+      "type": "boolean",
+      "defaultValue": false,
+      "section": "批量探测"
+    },
+    {
+      "key": "excludeHosting",
+      "label": "排除机房（保留未知）",
+      "type": "boolean",
+      "defaultValue": false,
+      "section": "节点筛选"
+    },
+    {
+      "key": "checkServices",
+      "label": "检查服务（可多选）",
+      "type": "multi_select",
+      "defaultValue": [],
+      "section": "批量探测",
+      "options": [
+        "google",
+        "github",
+        "youtube",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "netflix",
+        "disney",
+        "prime_video",
+        "spotify",
+        "tiktok",
+        "discord",
+        "bilibili"
+      ]
+    },
+    {
+      "key": "fastestN",
+      "label": "最快前 N 条（0 不限并保序）",
+      "type": "number",
+      "defaultValue": 0,
+      "section": "节点筛选",
+      "min": 0,
+      "max": 4096
+    }
+  ],
+  "actions": [
+    {
+      "id": "probe_now",
+      "label": "立即实测出口"
+    },
+    {
+      "id": "clear_cache",
+      "label": "清空缓存",
+      "confirmText": "清空上次实测引用？历史报告与已应用配置仍会保留。"
+    }
+  ]
+}

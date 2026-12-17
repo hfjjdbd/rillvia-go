@@ -1,0 +1,108 @@
+{
+  "id": "dev.rillvia.go.quota-guard",
+  "name": "月度配额守卫",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "author": "hfjjdbd",
+  "homepage": "https://github.com/hfjjdbd/rillvia-go-extensions",
+  "repository": "https://github.com/hfjjdbd/rillvia-go-extensions",
+  "license": "GPL-3.0-or-later",
+  "entry": "dist/index.js",
+  "readme": "README.md",
+  "icon": "shield",
+  "description": "分来源查看本机月度用量和远程流量头。默认仅提醒，授权后只切换新连接。",
+  "permissions": [
+    "providers:read_meta",
+    "traffic:read_ledger",
+    "proxy:select_group",
+    "storage:kv",
+    "ui:dashboard_card"
+  ],
+  "settings": [
+    {
+      "key": "monthlyQuotaGiB",
+      "label": "每来源月配额（GiB，0 表示不限）",
+      "type": "number",
+      "defaultValue": 100,
+      "section": "计量与提醒",
+      "min": 0
+    },
+    {
+      "key": "resetDay",
+      "label": "统一重置日（每月）",
+      "type": "number",
+      "defaultValue": 1,
+      "section": "计量与提醒",
+      "min": 1,
+      "max": 28
+    },
+    {
+      "key": "warnPercent",
+      "label": "预警阈值（%）",
+      "type": "number",
+      "defaultValue": 80,
+      "section": "计量与提醒",
+      "min": 1,
+      "max": 99
+    },
+    {
+      "key": "criticalPercent",
+      "label": "临界阈值（%）",
+      "type": "number",
+      "defaultValue": 95,
+      "section": "计量与提醒",
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "targetGroup",
+      "label": "目标策略组（留空仅提醒）",
+      "type": "string",
+      "defaultValue": "",
+      "section": "受控切线"
+    },
+    {
+      "key": "backupMember",
+      "label": "备用成员名",
+      "type": "string",
+      "defaultValue": "",
+      "section": "受控切线"
+    },
+    {
+      "key": "enableAutoSwitch",
+      "label": "允许自动切换新连接（仍需逐组授权）",
+      "type": "boolean",
+      "defaultValue": false,
+      "section": "受控切线"
+    },
+    {
+      "key": "cooldownMinutes",
+      "label": "冷却分钟数（宿主至少 5 分钟）",
+      "type": "number",
+      "defaultValue": 15,
+      "section": "受控切线",
+      "min": 1,
+      "max": 1440
+    }
+  ],
+  "actions": [
+    {
+      "id": "refresh_ledger",
+      "label": "刷新月度账单"
+    },
+    {
+      "id": "apply_switch_now",
+      "label": "按策略检查并切换"
+    },
+    {
+      "id": "reset_alerts",
+      "label": "重置本周期提醒"
+    }
+  ],
+  "triggers": [
+    {
+      "type": "quota_threshold",
+      "actionId": "apply_switch_now"
+    }
+  ]
+}

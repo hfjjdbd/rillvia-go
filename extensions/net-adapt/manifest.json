@@ -1,0 +1,139 @@
+{
+  "id": "dev.rillvia.go.net-adapt",
+  "name": "网络自适应（Net Adapt）",
+  "version": "1.1.0",
+  "apiVersion": "1",
+  "author": "hfjjdbd",
+  "homepage": "https://github.com/hfjjdbd/rillvia-go-extensions",
+  "repository": "https://github.com/hfjjdbd/rillvia-go-extensions",
+  "license": "GPL-3.0-or-later",
+  "entry": "dist/index.js",
+  "readme": "README.md",
+  "icon": "network",
+  "description": "编排本体可选的智能入口 DNS 与物理直连回退，切网或跨时段自动更新状态。",
+  "permissions": [
+    "network:smart_entry_dns",
+    "network:direct_fallback",
+    "events:network_change",
+    "ui:dashboard_card"
+  ],
+  "settings": [
+    {
+      "key": "template",
+      "section": "智能入口 DNS",
+      "type": "select",
+      "label": "解析模板",
+      "options": [
+        "public",
+        "dedicated"
+      ],
+      "defaultValue": "public",
+      "description": "public 仍遵守已有专用上游。dedicated 要求已有专用 DoH，否则拒绝解析。"
+    },
+    {
+      "key": "allowEcs",
+      "section": "智能入口 DNS",
+      "type": "boolean",
+      "label": "公开模板使用预置地域 ECS",
+      "defaultValue": false,
+      "description": "将向选定 DoH 上游附带所选地域网段前缀，需在权限与安全中单独授权。"
+    },
+    {
+      "key": "allowDot",
+      "section": "智能入口 DNS",
+      "type": "boolean",
+      "label": "公开 DoH 失败时允许 DoT 853",
+      "defaultValue": false
+    },
+    {
+      "key": "budgetMs",
+      "section": "智能入口 DNS",
+      "type": "number",
+      "label": "每入口总预算（毫秒）",
+      "defaultValue": 6000,
+      "min": 1000,
+      "max": 10000
+    },
+    {
+      "key": "directMode",
+      "section": "物理直连回退",
+      "type": "select",
+      "label": "默认运行模式",
+      "options": [
+        "auto",
+        "day",
+        "night"
+      ],
+      "defaultValue": "auto",
+      "description": "auto 按下方本地时区窗口在日间与夜间之间切换；宿主权限页的手动覆写始终优先。"
+    },
+    {
+      "key": "restrictWeekdays",
+      "section": "物理直连回退",
+      "type": "multi_select",
+      "label": "受限窗口生效星期",
+      "options": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ],
+      "defaultValue": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "description": "按本机日历判定，支持跨午夜窗口（如 23:00 至 06:30）。"
+    },
+    {
+      "key": "restrictStart",
+      "section": "物理直连回退",
+      "type": "string",
+      "label": "受限窗口开始（HH:MM）",
+      "defaultValue": "01:00",
+      "placeholder": "01:00"
+    },
+    {
+      "key": "restrictEnd",
+      "section": "物理直连回退",
+      "type": "string",
+      "label": "受限窗口结束（HH:MM）",
+      "defaultValue": "06:30",
+      "placeholder": "06:30"
+    },
+    {
+      "key": "selectionTimeoutMs",
+      "section": "物理直连回退",
+      "type": "number",
+      "label": "直连选路超时（毫秒）",
+      "defaultValue": 1800,
+      "min": 500,
+      "max": 5000
+    }
+  ],
+  "actions": [
+    {
+      "id": "warm",
+      "label": "立即预热"
+    },
+    {
+      "id": "refresh",
+      "label": "刷新健康状态"
+    },
+    {
+      "id": "clear_direct_cache",
+      "label": "清空直连缓存"
+    }
+  ],
+  "triggers": [
+    {
+      "type": "network_change",
+      "actionId": "refresh"
+    }
+  ]
+}
