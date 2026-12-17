@@ -252,6 +252,11 @@ fn run(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::Mutex;
+
+    // Tests share the process-global worker cap (MAX_WORKERS); serialize eval
+    // calls so multi-core `cargo test` runners do not trip capacity spuriously.
+    static TEST_EVAL_LOCK: Mutex<()> = Mutex::new(());
 
     fn evaluate(
         script: &str,
@@ -260,6 +265,7 @@ mod tests {
         memory: Option<u32>,
         timeout: Option<u32>,
     ) -> ExtensionEvalResult {
+        let _guard = TEST_EVAL_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         super::evaluate(script.into(), hook.into(), input.into(), memory, timeout)
     }
 

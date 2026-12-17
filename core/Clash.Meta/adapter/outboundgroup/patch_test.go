@@ -35,8 +35,8 @@ func parseMembers(t *testing.T, group map[string]any) []string {
 		proxyMap[name] = namedProxy(name)
 	}
 	providersMap := map[string]P.ProxyProvider{
-		"p1": &fakeProvider{name: "p1", proxies: []C.Proxy{namedProxy("p1-hk"), namedProxy("p1-us")}},
-		"p2": &fakeProvider{name: "p2", proxies: []C.Proxy{namedProxy("p2-hk")}},
+		"p1": &fakeProvider{name: "p1", proxies: []C.Proxy{namedProxy("src1-hk"), namedProxy("src1-us")}},
+		"p2": &fakeProvider{name: "p2", proxies: []C.Proxy{namedProxy("src2-hk")}},
 	}
 	config := map[string]any{
 		"name":    "Group",
@@ -64,27 +64,27 @@ func TestUsePositionListsProvidersBetweenProxies(t *testing.T) {
 	}{
 		{
 			name: "upstream order without use-position",
-			want: []string{"A", "B", "p1-hk", "p1-us", "p2-hk"},
+			want: []string{"A", "B", "src1-hk", "src1-us", "src2-hk"},
 		},
 		{
 			name:  "each provider after as many proxies as it names",
 			group: map[string]any{"use-position": map[string]any{"p1": 1, "p2": 0}},
-			want:  []string{"p2-hk", "A", "p1-hk", "p1-us", "B"},
+			want:  []string{"src2-hk", "A", "src1-hk", "src1-us", "B"},
 		},
 		{
 			name:  "providers sharing a position keep the order of use",
 			group: map[string]any{"use-position": map[string]any{"p2": 1, "p1": 1}},
-			want:  []string{"A", "p1-hk", "p1-us", "p2-hk", "B"},
+			want:  []string{"A", "src1-hk", "src1-us", "src2-hk", "B"},
 		},
 		{
 			name:  "a missing, stale or out of range position goes last",
 			group: map[string]any{"use-position": map[string]any{"p1": 9, "p3": 0}},
-			want:  []string{"A", "B", "p1-hk", "p1-us", "p2-hk"},
+			want:  []string{"A", "B", "src1-hk", "src1-us", "src2-hk"},
 		},
 		{
 			name:  "a negative position goes first",
 			group: map[string]any{"use-position": map[string]any{"p2": -1}},
-			want:  []string{"p2-hk", "A", "B", "p1-hk", "p1-us"},
+			want:  []string{"src2-hk", "A", "B", "src1-hk", "src1-us"},
 		},
 		{
 			name: "a filter still reaches only the providers",
@@ -92,7 +92,7 @@ func TestUsePositionListsProvidersBetweenProxies(t *testing.T) {
 				"use-position": map[string]any{"p1": 1},
 				"filter":       "hk",
 			},
-			want: []string{"A", "p1-hk", "B", "p2-hk"},
+			want: []string{"A", "src1-hk", "B", "src2-hk"},
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
