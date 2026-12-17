@@ -245,6 +245,9 @@ mod tests {
         let path: Vec<u16> = r"C:\Program Files\RillviaGo\RillviaGo.exe"
             .encode_utf16()
             .collect();
-        assert_eq!(lowercase(&path), r"c:\program files\rillviago\rillviago.exe");
+        assert_eq!(
+            lowercase(&path),
+            r"c:\program files\rillviago\rillviago.exe"
+        );
     }
 }

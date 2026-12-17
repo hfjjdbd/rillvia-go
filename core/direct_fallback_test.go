@@ -227,9 +227,9 @@ func TestDirectFallbackScheduleAndCrossMidnight(t *testing.T) {
 
 	// Cross-midnight window: Fri 23:00 -> Sat 06:30 (weekday list: Mon-Fri)
 	cross := directSchedule{Weekdays: []int{1, 2, 3, 4, 5}, StartSec: 23 * 3600, EndSec: 6*3600 + 30*60}
-	fri2330 := time.Date(2026, 12, 18, 23, 30, 0, 0, loc) // Friday
-	sat0100 := time.Date(2026, 12, 19, 1, 0, 0, 0, loc)  // Saturday early morning belongs to Friday window
-	sat2330 := time.Date(2026, 12, 19, 23, 30, 0, 0, loc) // Saturday night NOT in Mon-Fri
+	fri2330 := time.Date(2026, 12, 18, 23, 30, 0, 0, loc)    // Friday
+	sat0100 := time.Date(2026, 12, 19, 1, 0, 0, 0, loc)      // Saturday early morning belongs to Friday window
+	sat2330 := time.Date(2026, 12, 19, 23, 30, 0, 0, loc)    // Saturday night NOT in Mon-Fri
 	mon0100Cross := time.Date(2026, 12, 21, 1, 0, 0, 0, loc) // Monday early morning belongs to Sunday -> NOT in Mon-Fri
 	if effectiveDirectMode("auto", cross, fri2330) != "night" ||
 		effectiveDirectMode("auto", cross, sat0100) != "night" ||

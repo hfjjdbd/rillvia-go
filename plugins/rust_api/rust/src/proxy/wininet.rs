@@ -109,6 +109,9 @@ mod tests {
         assert_eq!(local_pac_port("http://127.0.0.1:51234/proxy.pac"), None);
         assert_eq!(local_pac_port("http://127.0.0.1:51234"), None);
         assert_eq!(local_pac_port("http://10.0.0.1:51234/rillviago.pac"), None);
-        assert_eq!(local_pac_port("https://127.0.0.1:51234/rillviago.pac"), None);
+        assert_eq!(
+            local_pac_port("https://127.0.0.1:51234/rillviago.pac"),
+            None
+        );
     }
 }

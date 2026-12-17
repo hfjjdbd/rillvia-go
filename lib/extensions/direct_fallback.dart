@@ -67,7 +67,10 @@ class DirectFallbackGuard {
   List<Map<String, dynamic>> get _groups {
     final raw = host._applied?.meta.toJson()['proxyGroups'];
     if (raw is! List) return const [];
-    return [for (final item in raw) if (item is Map<String, dynamic>) item];
+    return [
+      for (final item in raw)
+        if (item is Map<String, dynamic>) item,
+    ];
   }
 
   /// 仅开放可见的普通选择组作为物理直连回退目标，绝不接管 DIRECT / GLOBAL / REJECT。

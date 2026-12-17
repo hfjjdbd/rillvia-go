@@ -131,6 +131,7 @@ final class ExtensionTlsSocket extends Stream<Uint8List>
     _outputClosing = true;
     return _output.close();
   }
+
   @override
   Future<void> get done => _output.done;
   @override

@@ -150,7 +150,10 @@ void main() {
       Directory('extensions/net-adapt').absolute,
       previewOnly: true,
     );
-    expect(preview.addedPermissions, contains(ExtensionPermission.directFallback));
+    expect(
+      preview.addedPermissions,
+      contains(ExtensionPermission.directFallback),
+    );
     expect(() => i.installPreview(preview), throwsStateError);
     final other = await i.installFromZipBytes(
       fixture.zip(
@@ -291,7 +294,9 @@ void main() {
     await r.applyProfileExtensions(_config, profileId: 12);
     expect(r.directFallback.granted(e), false);
     expect(
-      core.requests.lastWhere((x) => x.$1 == CoreMethod.directFallback).$2['op'],
+      core.requests
+          .lastWhere((x) => x.$1 == CoreMethod.directFallback)
+          .$2['op'],
       'stop',
     );
   });
@@ -311,7 +316,9 @@ void main() {
       throwsStateError,
     );
     expect(
-      core.requests.lastWhere((x) => x.$1 == CoreMethod.directFallback).$2['op'],
+      core.requests
+          .lastWhere((x) => x.$1 == CoreMethod.directFallback)
+          .$2['op'],
       'stop',
     );
     final next = ExtensionRuntime(

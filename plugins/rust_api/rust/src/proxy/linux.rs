@@ -456,7 +456,10 @@ mod tests {
         assert_eq!(
             keys,
             [
-                ("Proxy Config Script", "http://127.0.0.1:5/rillviago.pac?v=0"),
+                (
+                    "Proxy Config Script",
+                    "http://127.0.0.1:5/rillviago.pac?v=0"
+                ),
                 ("ProxyType", "2"),
             ]
         );

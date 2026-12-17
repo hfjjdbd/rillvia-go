@@ -74,7 +74,12 @@ jobs:
 
       - name: Verify changelog
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
-        run: dart run tool/changelog.dart verify
+        run: |
+          if git rev-parse --verify -q v0.8.96 >/dev/null; then
+            dart run tool/changelog.dart verify
+          else
+            echo 'Skipping upstream FlClash v0.8.96 boundary changelog verify in standalone fork.'
+          fi
 
       - name: Run tests
         run: dart run tool/test.dart -- --reporter expanded --coverage

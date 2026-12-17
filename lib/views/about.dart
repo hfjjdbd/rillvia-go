@@ -26,7 +26,8 @@ class AboutView extends ConsumerWidget {
   ];
 
   Future<void> _checkUpdate(BuildContext context, WidgetRef ref) async {
-    if (!appUpdatesEnabled || ref.read(loadingProvider(LoadingTag.checkUpdate))) {
+    if (!appUpdatesEnabled ||
+        ref.read(loadingProvider(LoadingTag.checkUpdate))) {
       return;
     }
     final commonAction = ref.read(commonActionProvider.notifier);

@@ -40,23 +40,23 @@ type entryRecord struct {
 	updated, expires, stale time.Time
 }
 type entrySession struct {
-	ctx        context.Context
-	cancel     context.CancelFunc
-	done       chan struct{}
-	path       physicalPath
-	cfg        *config.DNS
-	entries    map[string]*entryPlan
-	proxies    map[*adapter.Proxy]*entryPlan
+	ctx         context.Context
+	cancel      context.CancelFunc
+	done        chan struct{}
+	path        physicalPath
+	cfg         *config.DNS
+	entries     map[string]*entryPlan
+	proxies     map[*adapter.Proxy]*entryPlan
 	aliases     map[string]string
 	boundaries  map[string]entryBoundary
 	sourceRules []map[string]any
 	exchange    entryExchange
-	probe      entryProbe
-	now        func() time.Time
-	mu         sync.Mutex
-	cache      map[entryKey]entryRecord
-	waiting    map[entryKey]chan struct{}
-	work       chan *entryPlan
+	probe       entryProbe
+	now         func() time.Time
+	mu          sync.Mutex
+	cache       map[entryKey]entryRecord
+	waiting     map[entryKey]chan struct{}
+	work        chan *entryPlan
 }
 
 func sampleEntries(all []entrySample) []entrySample {
